@@ -1,0 +1,13 @@
+.git
+.gitignore
+docs/
+README.md
+build.bat
+run.bat
+backend/hotel.cgi
+*.obj
+*.pdb
+*.env
+.env*
+*.pem
+*.key

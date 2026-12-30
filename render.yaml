@@ -1,0 +1,30 @@
+# =====================================================================
+# Render Blueprint - Harborview Hotel Management System (Free Tier)
+# Note: DB_PASS has sync: false so you enter it securely in Render's
+#       dashboard — NEVER hardcode or commit your TiDB password!
+# =====================================================================
+
+services:
+  - type: web
+    name: harborview-hotel-management
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /cgi-bin/hotel.cgi?action=dashboard
+    envVars:
+      - key: DB_HOST
+        value: gateway01.ap-northeast-1.prod.aws.tidbcloud.com
+      - key: DB_PORT
+        value: "4000"
+      - key: DB_USER
+        value: 2Knwi6Cg2gNLpyH.root
+      - key: DB_PASS
+        sync: false
+      - key: DB_NAME
+        value: hotel_management
+      - key: DB_SSL
+        value: "true"
+      - key: DB_SSL_CA
+        value: /etc/ssl/certs/ca-certificates.crt
+      - key: AUTO_INIT_DB
+        value: "false"

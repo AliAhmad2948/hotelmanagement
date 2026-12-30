@@ -1,0 +1,14 @@
+# Local secrets & environment files (never commit!)
+.env
+.env.*
+*.pem
+*.key
+*.crt
+
+# Build artifacts / editor junk
+*.obj
+*.pdb
+*.bak
+.vscode/
+.DS_Store
+Thumbs.db

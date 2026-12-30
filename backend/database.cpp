@@ -3,11 +3,26 @@
 // Uses basic C++ and simple SQL queries (CREATE, SELECT, INSERT, UPDATE, DELETE)
 // =====================================================================
 
+#define _CRT_SECURE_NO_WARNINGS
 #include "database.h"
 #include <cstdlib>
 #include <cstring>
 #include <iomanip>
 #include <sstream>
+
+// Read an environment variable if set, otherwise use the default value
+string getEnvOrDefault(const char* name, string fallback) {
+    const char* value = getenv(name);
+    if (value != nullptr && value[0] != '\0') {
+        return string(value);
+    }
+    return fallback;
+}
+
+// Convert a text value like "true" or "1" to bool
+bool isTrueText(string value) {
+    return value == "1" || value == "true" || value == "TRUE" || value == "yes" || value == "YES";
+}
 
 // Convert a date string ("YYYY-MM-DD") into total days since 1970-01-01.
 // Uses simple loops so the logic is easy to trace and explain.
@@ -95,7 +110,7 @@ Database::~Database() {
     disconnect();
 }
 
-// Connect to XAMPP's MySQL / MariaDB server
+// Connect to local XAMPP MariaDB (default) or cloud MySQL/TiDB via environment variables
 bool Database::connect(string& errorMessage) {
     conn = mysql_init(nullptr);
     if (conn == nullptr) {
@@ -103,8 +118,45 @@ bool Database::connect(string& errorMessage) {
         return false;
     }
 
-    if (mysql_real_connect(conn, DB_HOST.c_str(), DB_USER.c_str(),
-                           DB_PASS.c_str(), DB_NAME.c_str(), DB_PORT, nullptr, 0) == nullptr) {
+    // Use environment variables in Docker/cloud deployment; fall back to local XAMPP defaults
+    string host = getEnvOrDefault("DB_HOST", DB_HOST);
+    string user = getEnvOrDefault("DB_USER", DB_USER);
+    string pass = getEnvOrDefault("DB_PASS", DB_PASS);
+    string name = getEnvOrDefault("DB_NAME", DB_NAME);
+    string portText = getEnvOrDefault("DB_PORT", to_string(DB_PORT));
+    unsigned int port = DB_PORT;
+    try {
+        int parsedPort = stoi(portText);
+        if (parsedPort > 0 && parsedPort <= 65535) {
+            port = (unsigned int)parsedPort;
+        }
+    } catch (...) {
+        port = DB_PORT;
+    }
+
+    // Enable strict TLS certificate verification when DB_SSL=true or DB_SSL_CA is provided
+    string sslCa = getEnvOrDefault("DB_SSL_CA", "");
+    string sslFlagText = getEnvOrDefault("DB_SSL", "");
+    bool useSsl = !sslCa.empty() || isTrueText(sslFlagText);
+    unsigned long clientFlags = 0;
+
+    if (useSsl) {
+        if (sslCa.empty()) {
+            sslCa = "/etc/ssl/certs/ca-certificates.crt";
+        }
+        mysql_ssl_set(conn, nullptr, nullptr, sslCa.c_str(), nullptr, nullptr);
+#ifdef MARIADB_BASE_VERSION
+        my_bool verifyCert = 1;
+        mysql_options(conn, MYSQL_OPT_SSL_VERIFY_SERVER_CERT, &verifyCert);
+#else
+        unsigned int verifyCert = 1;
+        mysql_options(conn, MYSQL_OPT_SSL_VERIFY_SERVER_CERT, &verifyCert);
+#endif
+        clientFlags |= CLIENT_SSL;
+    }
+
+    if (mysql_real_connect(conn, host.c_str(), user.c_str(),
+                           pass.c_str(), name.c_str(), port, nullptr, clientFlags) == nullptr) {
         errorMessage = string("Database connection failed: ") + mysql_error(conn);
         mysql_close(conn);
         conn = nullptr;
