@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Harborview Hotel Management System — Student Project Documentation</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 14mm 15mm 14mm;
+    @top-left {
+      content: "Harborview Hotel Management System";
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 7.5pt;
+      color: #64748b;
+      border-bottom: 0.5pt solid #d8d1c4;
+      padding-bottom: 3pt;
+    }
+    @top-right {
+      content: "Student Project Documentation";
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 7.5pt;
+      color: #9a702d;
+      font-weight: 600;
+      border-bottom: 0.5pt solid #d8d1c4;
+      padding-bottom: 3pt;
+    }
+    @bottom-left {
+      content: "C++ · MySQL/MariaDB (XAMPP) · HTML / CSS / JavaScript";
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 7.5pt;
+      color: #64748b;
+      border-top: 0.5pt solid #d8d1c4;
+      padding-top: 3pt;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: #1a2836;
+      border-top: 0.5pt solid #d8d1c4;
+      padding-top: 3pt;
+    }
+  }
+
+  @page :first {
+    margin: 0;
+    @top-left { content: none; }
+    @top-right { content: none; }
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8.6pt;
+    line-height: 1.44;
+    color: #1e293b;
+    background: #ffffff;
+  }
+
+  /* Cover Page */
+  .cover {
+    width: 210mm;
+    height: 297mm;
+    background: linear-gradient(155deg, #162330 0%, #1e2f40 60%, #121c26 100%);
+    color: #f8fafc;
+    padding: 28mm 22mm 22mm 26mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    page-break-after: always;
+  }
+
+  .cover-strip {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 8mm;
+    background: linear-gradient(180deg, #e2be79 0%, #b88b43 60%, #825c20 100%);
+  }
+
+  .cover-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .cover-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: #b88b43;
+    color: #1a2836;
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cover-kicker {
+    font-size: 8.5pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #e2be79;
+    font-weight: 700;
+  }
+
+  .cover-sub {
+    font-size: 10pt;
+    color: #cbd5e1;
+  }
+
+  .cover-center {
+    margin-top: 8mm;
+  }
+
+  .cover-tag {
+    display: inline-block;
+    background: #e2be79;
+    color: #1a2836;
+    font-size: 8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+  }
+
+  .cover-title {
+    font-family: Georgia, serif;
+    font-size: 33pt;
+    line-height: 1.1;
+    margin: 0 0 14px;
+    color: #ffffff;
+  }
+
+  .cover-desc {
+    font-size: 12pt;
+    color: #cbd5e1;
+    line-height: 1.5;
+    max-width: 140mm;
+    margin: 0 0 22px;
+  }
+
+  .cover-line {
+    width: 68px;
+    height: 3px;
+    background: #b88b43;
+    margin-bottom: 22px;
+  }
+
+  .cover-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .cover-pill {
+    border: 1px solid rgba(226, 190, 121, 0.5);
+    background: rgba(255, 255, 255, 0.05);
+    color: #f3e2bf;
+    font-size: 8.5pt;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+  }
+
+  .cover-meta {
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    padding-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    font-size: 8.4pt;
+    color: #cbd5e1;
+  }
+
+  .cover-meta strong {
+    display: block;
+    font-size: 7.2pt;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #e2be79;
+    margin-bottom: 2px;
+  }
+
+  /* Headings & Text */
+  .page-break {
+    page-break-before: always;
+  }
+
+  .sec-num {
+    font-size: 7.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #9a702d;
+    margin-bottom: 2px;
+  }
+
+  h1 {
+    font-family: Georgia, serif;
+    font-size: 18pt;
+    color: #1a2836;
+    margin: 0 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid #1a2836;
+    break-after: avoid;
+  }
+
+  h2 {
+    font-family: Georgia, serif;
+    font-size: 12pt;
+    color: #1a2836;
+    margin: 12px 0 4px;
+    break-after: avoid;
+  }
+
+  h3 {
+    font-size: 9.5pt;
+    color: #25384b;
+    margin: 9px 0 3px;
+    break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 6px;
+  }
+
+  ul, ol {
+    margin: 3px 0 7px;
+    padding-left: 18px;
+  }
+
+  li {
+    margin-bottom: 2.5px;
+  }
+
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 7.7pt;
+    background: #f2eee6;
+    color: #1a2836;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+
+  pre {
+    background: #17212b;
+    color: #e2e8f0;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 7.3pt;
+    line-height: 1.42;
+    padding: 8px 11px;
+    border-radius: 6px;
+    border-left: 3px solid #b88b43;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 4px 0 8px;
+    break-inside: avoid;
+  }
+
+  /* TOC */
+  .toc {
+    list-style: none;
+    padding: 0;
+    margin: 6px 0 12px;
+  }
+
+  .toc li {
+    display: flex;
+    gap: 8px;
+    padding: 4px 0;
+    border-bottom: 0.5pt dotted #cfc7b8;
+    font-size: 8.5pt;
+  }
+
+  .toc .num {
+    width: 24px;
+    font-family: Georgia, serif;
+    font-weight: 700;
+    color: #9a702d;
+  }
+
+  .toc .lbl {
+    font-weight: 600;
+    color: #1a2836;
+  }
+
+  .toc .sub {
+    margin-left: auto;
+    color: #64748b;
+    font-size: 7.8pt;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 10px;
+    font-size: 7.8pt;
+  }
+
+  thead th {
+    background: #1a2836;
+    color: #ffffff;
+    text-align: left;
+    padding: 5px 7px;
+    font-size: 7.1pt;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  tbody td {
+    padding: 4.5px 7px;
+    border: 0.5pt solid #ddd6c9;
+    vertical-align: top;
+  }
+
+  tbody tr:nth-child(even) td {
+    background: #faf8f4;
+  }
+
+  tr {
+    break-inside: avoid;
+  }
+
+  /* Boxes & Diagrams */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin: 6px 0 9px;
+  }
+
+  .card {
+    background: #f8f5ef;
+    border: 1px solid #e2dacb;
+    border-radius: 6px;
+    padding: 8px 10px;
+    break-inside: avoid;
+  }
+
+  .card-title {
+    font-weight: 700;
+    font-size: 8.6pt;
+    color: #1a2836;
+    margin-bottom: 3px;
+  }
+
+  .callout {
+    border-left: 3.5px solid #b88b43;
+    background: #f7efe0;
+    padding: 7px 11px;
+    border-radius: 0 6px 6px 0;
+    margin: 7px 0 9px;
+    font-size: 8.1pt;
+    break-inside: avoid;
+  }
+
+  .callout-warn {
+    border-left-color: #9f352e;
+    background: #fceceb;
+  }
+
+  .callout-green {
+    border-left-color: #1f6b4b;
+    background: #e6f4ec;
+  }
+
+  .diagram-box {
+    border: 1px solid #ddd6c9;
+    background: #fcfbf8;
+    border-radius: 7px;
+    padding: 9px;
+    margin: 7px 0 10px;
+    text-align: center;
+    break-inside: avoid;
+  }
+
+  .diagram-box svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .caption {
+    font-size: 7.4pt;
+    color: #64748b;
+    font-style: italic;
+    margin-top: 4px;
+  }
+
+  .tree {
+    background: #f8f5ef;
+    border: 1px solid #ddd6c9;
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 7.6pt;
+    line-height: 1.48;
+    white-space: pre;
+    color: #1a2836;
+    break-inside: avoid;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 1.5px 6px;
+    border-radius: 4px;
+    font-size: 6.9pt;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .b-pass { background: #e6f4ec; color: #1f6b4b; }
+  .b-block { background: #fdf2dc; color: #8a5a10; }
+
+  .qa {
+    border-bottom: 0.5pt solid #e2dacb;
+    padding: 2.3px 0;
+    break-inside: avoid;
+  }
+
+  .qa .q {
+    color: #1a2836;
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.5px;
+    font-size: 7.5pt;
+  }
+
+  .qa p {
+    margin: 0;
+    font-size: 7.15pt;
+    line-height: 1.24;
+    color: #334155;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== 1. COVER PAGE ==================== -->
+<section class="cover">
+  <div class="cover-strip"></div>
+
+  <div class="cover-brand">
+    <div class="cover-logo">H</div>
+    <div>
+      <div class="cover-kicker">Harborview Hotel</div>
+      <div class="cover-sub">University Semester Project</div>
+    </div>
+  </div>
+
+  <div class="cover-center">
+    <div class="cover-tag">Student Project Documentation</div>
+    <h1 class="cover-title" style="border:none;color:#fff;padding:0">Harborview Hotel<br/>Management System</h1>
+    <p class="cover-desc">
+      A simple, beginner-friendly web-based hotel management project built with a
+      <strong>C++ Backend</strong> (Apache CGI), a <strong>MySQL/MariaDB SQL Database</strong> (XAMPP &amp; phpMyAdmin),
+      and an <strong>HTML, CSS, and JavaScript Frontend</strong>.
+    </p>
+    <div class="cover-line"></div>
+    <div class="cover-pills">
+      <span class="cover-pill">Basic C++ (Classes &amp; Functions)</span>
+      <span class="cover-pill">MySQL / MariaDB (XAMPP)</span>
+      <span class="cover-pill">Apache CGI</span>
+      <span class="cover-pill">HTML · CSS · JavaScript</span>
+    </div>
+  </div>
+
+  <div class="cover-meta">
+    <div><strong>Academic Level</strong>4th Semester — Computer Science</div>
+    <div><strong>Database Name</strong>hotel_management (4 Tables)</div>
+    <div><strong>Document Date</strong>December 31, 2026</div>
+  </div>
+</section>
+
+<!-- ==================== TABLE OF CONTENTS ==================== -->
+<div class="sec-num">Navigation</div>
+<h1>Table of Contents</h1>
+<ul class="toc">
+  <li><span class="num">01</span><span class="lbl">Introduction</span><span class="sub">Project overview, motivation &amp; problem solved</span></li>
+  <li><span class="num">02</span><span class="lbl">Project Objectives</span><span class="sub">Clear academic &amp; practical goals</span></li>
+  <li><span class="num">03</span><span class="lbl">Technologies Used</span><span class="sub">Simple explanation of each tool</span></li>
+  <li><span class="num">04</span><span class="lbl">System Modules</span><span class="sub">Dashboard, Rooms, Customers, Bookings &amp; Billing</span></li>
+  <li><span class="num">05</span><span class="lbl">Database Design</span><span class="sub">4 tables, keys &amp; ER diagram</span></li>
+  <li><span class="num">06</span><span class="lbl">System Architecture</span><span class="sub">Browser → Apache CGI → C++ → MySQL</span></li>
+  <li><span class="num">07</span><span class="lbl">Project Folder Structure</span><span class="sub">Files, line counts &amp; purpose</span></li>
+  <li><span class="num">08</span><span class="lbl">C++ Implementation</span><span class="sub">Classes, functions &amp; real code snippets</span></li>
+  <li><span class="num">09</span><span class="lbl">SQL Queries</span><span class="sub">CREATE, INSERT, SELECT, UPDATE &amp; DELETE</span></li>
+  <li><span class="num">10</span><span class="lbl">System Workflow</span><span class="sub">Step-by-step operations</span></li>
+  <li><span class="num">11</span><span class="lbl">Installation, Execution &amp; Deployment Notes</span><span class="sub">XAMPP setup, build.bat &amp; honest hosting guide</span></li>
+  <li><span class="num">12</span><span class="lbl">Testing Results</span><span class="sub">Actual checks run &amp; blocked live tests</span></li>
+  <li><span class="num">13</span><span class="lbl">Limitations &amp; Future Improvements</span><span class="sub">What can be added later</span></li>
+  <li><span class="num">14</span><span class="lbl">Conclusion</span><span class="sub">Summary of learning outcomes</span></li>
+  <li><span class="num">15</span><span class="lbl">Viva Preparation</span><span class="sub">22 likely questions with simple answers</span></li>
+</ul>
+
+<!-- ==================== 2. INTRODUCTION ==================== -->
+<div class="sec-num" style="margin-top:14px">Section 01</div>
+<h1>Introduction</h1>
+<p>
+  <strong>What the project is:</strong> The <em>Harborview Hotel Management System</em> is a simple web-based
+  application that helps a hotel receptionist manage rooms, customers, bookings, bills, and checkouts from one
+  clean browser dashboard. Behind the scenes, every button click sends data to a <strong>C++ program</strong>
+  (compiled as an Apache CGI executable), which reads and updates a <strong>MySQL/MariaDB database</strong>
+  inside <strong>XAMPP</strong>.
+</p>
+<p>
+  <strong>Why it was developed:</strong> This project was built as a 4th-semester Computer Science university
+  submission so that a student with beginner C++ and SQL knowledge can read, understand, modify, and confidently
+  explain every single file during a viva. Earlier advanced concepts (custom HTTP servers, threads, mutexes,
+  stored procedures, triggers, views, and heavy frameworks) were deliberately removed in favor of clear classes,
+  functions, loops, if-else statements, and basic SQL queries.
+</p>
+<p>
+  <strong>Problems it solves:</strong> Small hotels using paper registers often face misplaced customer records,
+  double-booked occupied rooms, arithmetic errors when multiplying nightly rates by number of nights, and unclear
+  payment tracking. This system keeps all records organized inside a structured relational database viewable in
+  phpMyAdmin.
+</p>
+
+<!-- ==================== 3. PROJECT OBJECTIVES ==================== -->
+<div class="sec-num" style="margin-top:12px">Section 02</div>
+<h1>Project Objectives</h1>
+<ul>
+  <li>Build a working, database-driven hotel management website using only <strong>C++</strong>, <strong>MySQL/MariaDB (XAMPP)</strong>, and <strong>HTML/CSS/JavaScript</strong>.</li>
+  <li>Apply core Object-Oriented Programming concepts taught in class: <code>Room</code>, <code>Customer</code>, <code>Booking</code>, <code>Payment</code>, <code>DashboardCounts</code>, and <code>Database</code> classes.</li>
+  <li>Design a normalized 4-table SQL database (<code>hotel_management</code>) using Primary Keys and Foreign Keys that can be imported directly into phpMyAdmin.</li>
+  <li>Connect the browser frontend to C++ honestly without replacing C++ with PHP or Node.js, using <strong>Apache CGI</strong> in XAMPP.</li>
+  <li>Prevent booking already occupied rooms, calculate stay bills automatically (<code>price × nights</code>), record payments, and restore room availability upon checkout or cancellation.</li>
+  <li>Keep code readable, short, well-commented, and easy to defend in a university viva.</li>
+</ul>
+
+<!-- ==================== 4. TECHNOLOGIES USED ==================== -->
+<div class="page-break"></div>
+<div class="sec-num">Section 03</div>
+<h1>Technologies Used</h1>
+<p>Every technology in this project serves a clear, simple purpose:</p>
+<table>
+  <thead>
+    <tr><th style="width:20%">Technology</th><th style="width:20%">Where Used</th><th style="width:60%">Simple Explanation</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>C++ (C++17)</strong></td>
+      <td><code>backend/database.h</code>, <code>database.cpp</code>, <code>main.cpp</code></td>
+      <td>The backend programming language. It holds our classes, validates inputs, calculates nights and total bills, runs SQL queries, and prints JSON responses back to the browser.</td>
+    </tr>
+    <tr>
+      <td><strong>MySQL / MariaDB</strong></td>
+      <td><code>database/schema.sql</code>, <code>sample_data.sql</code></td>
+      <td>A relational SQL database (XAMPP ships with MariaDB, which is fully MySQL-compatible). It permanently stores rooms, customers, bookings, and payments in tables.</td>
+    </tr>
+    <tr>
+      <td><strong>XAMPP</strong></td>
+      <td>Local Windows server</td>
+      <td>A free software bundle containing <strong>Apache</strong> (runs the website and our C++ CGI program), <strong>MariaDB</strong> (the SQL database), and <strong>phpMyAdmin</strong> (visual web tool to inspect tables).</td>
+    </tr>
+    <tr>
+      <td><strong>Apache CGI</strong></td>
+      <td><code>C:\xampp\cgi-bin\hotel.cgi</code></td>
+      <td>Common Gateway Interface — a simple built-in Apache feature that lets a web browser trigger a compiled C++ executable directly without writing a custom HTTP server in C++.</td>
+    </tr>
+    <tr>
+      <td><strong>MariaDB Connector/C</strong></td>
+      <td><code>mysql.h</code>, <code>libmariadb.lib</code>, <code>libmariadb.dll</code></td>
+      <td>The official C library that lets our C++ code call functions like <code>mysql_real_connect()</code>, <code>mysql_query()</code>, and <code>mysql_fetch_row()</code> to talk to MySQL/MariaDB.</td>
+    </tr>
+    <tr>
+      <td><strong>HTML5</strong></td>
+      <td><code>frontend/index.html</code></td>
+      <td>Creates the structure of the website: sidebar menu, dashboard cards, forms, dropdowns, and tables for all 5 modules.</td>
+    </tr>
+    <tr>
+      <td><strong>CSS3</strong></td>
+      <td><code>frontend/style.css</code></td>
+      <td>Styles the website with a light cream background, dark navy sidebar, subtle gold buttons/accents, clean tables, status badges, and responsive layout.</td>
+    </tr>
+    <tr>
+      <td><strong>JavaScript (Basic)</strong></td>
+      <td><code>frontend/script.js</code></td>
+      <td>Handles button clicks, form submissions, live price previews, switching between tabs, and calling <code>fetch("/cgi-bin/hotel.cgi")</code> to exchange data with C++.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ==================== 5. SYSTEM MODULES ==================== -->
+<div class="sec-num" style="margin-top:12px">Section 04</div>
+<h1>System Modules</h1>
+<p>The application contains strictly the five required modules — no extra or decorative dead buttons:</p>
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title">A. Dashboard</div>
+    <p style="margin:0;font-size:8pt">Displays 5 live counts queried from SQL: Total Rooms, Available Rooms, Occupied Rooms, Total Customers, and Total Bookings. Includes Quick Action buttons that navigate straight to each module.</p>
+  </div>
+  <div class="card">
+    <div class="card-title">B. Room Management</div>
+    <p style="margin:0;font-size:8pt">Add a new room, view all rooms sorted by room number, edit room details, delete a room (blocked if linked to a booking), and toggle room status between <code>Available</code> and <code>Occupied</code>.</p>
+  </div>
+  <div class="card">
+    <div class="card-title">C. Customer Management</div>
+    <p style="margin:0;font-size:8pt">Register new customers (name, phone, email), view all customers in a table, edit existing customer details, and delete customers (blocked if they have existing bookings).</p>
+  </div>
+  <div class="card">
+    <div class="card-title">D. Booking Management</div>
+    <p style="margin:0;font-size:8pt">Select a customer, select an <strong>Available</strong> room, choose check-in/check-out dates, preview and calculate total price automatically, confirm booking (marks room Occupied and creates a Pending bill), view all bookings, or cancel an Active booking (frees the room).</p>
+  </div>
+</div>
+<div class="card">
+  <div class="card-title">E. Billing and Checkout</div>
+  <p style="margin:0;font-size:8pt">Shows every bill with customer name, room number, check-in/check-out dates, calculated nights, nightly rate, total amount (<code>room price × number of nights</code>), payment status (<code>Pending</code> or <code>Paid</code>), and booking status (<code>Active</code>, <code>Completed</code>, or <code>Cancelled</code>). Buttons allow recording payment (<code>Paid</code>) and completing checkout (sets booking to <code>Completed</code> and room back to <code>Available</code>).</p>
+</div>
+
+<!-- ==================== 6. DATABASE DESIGN ==================== -->
+<div class="page-break"></div>
+<div class="sec-num">Section 05</div>
+<h1>Database Design (<code>hotel_management</code>)</h1>
+<p>
+  The MySQL/MariaDB database contains exactly <strong>four tables</strong> designed for clarity and easy viewing in
+  <strong>phpMyAdmin</strong>. No views, stored procedures, or triggers are used.
+</p>
+
+<div class="diagram-box">
+  <svg viewBox="0 0 740 215" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <!-- ROOMS -->
+    <rect x="16" y="26" width="155" height="140" rx="6" fill="#fff" stroke="#1a2836" stroke-width="1.5"/>
+    <rect x="16" y="26" width="155" height="24" rx="6" fill="#1a2836"/>
+    <rect x="16" y="42" width="155" height="8" fill="#1a2836"/>
+    <text x="93" y="42" text-anchor="middle" font-size="9.5" font-weight="700" fill="#e2be79">rooms</text>
+    <text x="26" y="67" font-size="8.2" font-weight="700" fill="#9a702d">PK</text><text x="46" y="67" font-size="8.2" font-weight="700">room_id</text>
+    <text x="46" y="86" font-size="8.2">room_number (UQ)</text>
+    <text x="46" y="105" font-size="8.2">room_type</text>
+    <text x="46" y="124" font-size="8.2">price</text>
+    <text x="46" y="143" font-size="8.2">status</text>
+
+    <!-- CUSTOMERS -->
+    <rect x="200" y="150" width="170" height="58" rx="6" fill="#fff" stroke="#1f4e79" stroke-width="1.5"/>
+    <rect x="200" y="150" width="170" height="20" rx="6" fill="#1f4e79"/>
+    <rect x="200" y="162" width="170" height="8" fill="#1f4e79"/>
+    <text x="285" y="164" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">customers</text>
+    <text x="210" y="185" font-size="7.7"><tspan font-weight="700" fill="#9a702d">PK</tspan> customer_id · name</text>
+    <text x="210" y="198" font-size="7.7">phone · email</text>
+
+    <!-- BOOKINGS -->
+    <rect x="280" y="12" width="185" height="128" rx="6" fill="#fff" stroke="#b88b43" stroke-width="1.6"/>
+    <rect x="280" y="12" width="185" height="24" rx="6" fill="#b88b43"/>
+    <rect x="280" y="28" width="185" height="8" fill="#b88b43"/>
+    <text x="372" y="28" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">bookings</text>
+    <text x="290" y="51" font-size="8" font-weight="700" fill="#9a702d">PK</text><text x="310" y="51" font-size="8" font-weight="700">booking_id</text>
+    <text x="290" y="66" font-size="8" font-weight="700" fill="#1f4e79">FK</text><text x="310" y="66" font-size="8">customer_id</text>
+    <text x="290" y="81" font-size="8" font-weight="700" fill="#1a2836">FK</text><text x="310" y="81" font-size="8">room_id</text>
+    <text x="310" y="96" font-size="8">check_in / check_out</text>
+    <text x="310" y="111" font-size="8">total_amount</text>
+    <text x="310" y="126" font-size="8">status</text>
+
+    <!-- PAYMENTS -->
+    <rect x="550" y="26" width="172" height="118" rx="6" fill="#fff" stroke="#1f6b4b" stroke-width="1.5"/>
+    <rect x="550" y="26" width="172" height="24" rx="6" fill="#1f6b4b"/>
+    <rect x="550" y="42" width="172" height="8" fill="#1f6b4b"/>
+    <text x="636" y="42" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">payments</text>
+    <text x="560" y="67" font-size="8.2" font-weight="700" fill="#9a702d">PK</text><text x="580" y="67" font-size="8.2" font-weight="700">payment_id</text>
+    <text x="560" y="86" font-size="8.2" font-weight="700" fill="#b88b43">FK</text><text x="580" y="86" font-size="8.2">booking_id</text>
+    <text x="580" y="105" font-size="8.2">amount</text>
+    <text x="580" y="124" font-size="8.2">payment_status</text>
+
+    <!-- Lines -->
+    <path d="M 171 67 L 228 67 L 228 81 L 280 81" fill="none" stroke="#1a2836" stroke-width="1.4"/>
+    <text x="182" y="62" font-size="8.5" font-weight="700">1</text><text x="266" y="77" font-size="8.5" font-weight="700">N</text>
+
+    <path d="M 255 150 L 255 66 L 280 66" fill="none" stroke="#1f4e79" stroke-width="1.4"/>
+    <text x="242" y="145" font-size="8.5" font-weight="700" fill="#1f4e79">1</text><text x="268" y="62" font-size="8.5" font-weight="700" fill="#1f4e79">N</text>
+
+    <path d="M 465 51 L 508 51 L 508 86 L 550 86" fill="none" stroke="#1f6b4b" stroke-width="1.4"/>
+    <text x="474" y="46" font-size="8.5" font-weight="700" fill="#1f6b4b">1</text><text x="537" y="82" font-size="8.5" font-weight="700" fill="#1f6b4b">N</text>
+    <text x="508" y="108" text-anchor="middle" font-size="6.8" fill="#1f6b4b">ON DELETE CASCADE</text>
+  </svg>
+  <div class="caption">Figure 1 — Entity-Relationship (ER) diagram of the 4 tables in <code>hotel_management</code>.</div>
+</div>
+
+<table>
+  <thead>
+    <tr><th style="width:16%">Table</th><th style="width:32%">Columns &amp; Data Types</th><th style="width:52%">Keys &amp; Explanation</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>rooms</strong></td>
+      <td><code>room_id</code> (INT), <code>room_number</code> (VARCHAR 10), <code>room_type</code> (VARCHAR 30), <code>price</code> (DECIMAL 10,2), <code>status</code> (VARCHAR 20)</td>
+      <td><strong>PK:</strong> <code>room_id</code> (AUTO_INCREMENT). <code>room_number</code> is <code>UNIQUE</code> so two rooms cannot share the same number. <code>status</code> defaults to <code>'Available'</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>customers</strong></td>
+      <td><code>customer_id</code> (INT), <code>name</code> (VARCHAR 100), <code>phone</code> (VARCHAR 30), <code>email</code> (VARCHAR 100)</td>
+      <td><strong>PK:</strong> <code>customer_id</code> (AUTO_INCREMENT). Stores basic guest contact information.</td>
+    </tr>
+    <tr>
+      <td><strong>bookings</strong></td>
+      <td><code>booking_id</code> (INT), <code>customer_id</code> (INT), <code>room_id</code> (INT), <code>check_in</code> (DATE), <code>check_out</code> (DATE), <code>total_amount</code> (DECIMAL 10,2), <code>status</code> (VARCHAR 20)</td>
+      <td><strong>PK:</strong> <code>booking_id</code>. <strong>FK:</strong> <code>customer_id</code> → <code>customers</code>, <code>room_id</code> → <code>rooms</code>. Links one customer to one room with stay dates and calculated bill.</td>
+    </tr>
+    <tr>
+      <td><strong>payments</strong></td>
+      <td><code>payment_id</code> (INT), <code>booking_id</code> (INT), <code>amount</code> (DECIMAL 10,2), <code>payment_status</code> (VARCHAR 20)</td>
+      <td><strong>PK:</strong> <code>payment_id</code>. <strong>FK:</strong> <code>booking_id</code> → <code>bookings</code> (<code>ON DELETE CASCADE</code>). Tracks whether the booking bill is <code>Pending</code> or <code>Paid</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Sample Data Included (<code>database/sample_data.sql</code>):</strong> 6 rooms (101–401: 4 Available, 2 Occupied), 4 customers (Ali Ahmed, Sara Khan, Usman Raza, Hina Malik), 2 Active bookings (Rooms 102 and 202), and 2 payment records (1 Paid = $195.00, 1 Pending = $200.00).</p>
+
+<!-- ==================== 7. SYSTEM ARCHITECTURE ==================== -->
+<div class="sec-num" style="margin-top:12px">Section 06</div>
+<h1>System Architecture</h1>
+<p>
+  Because a web browser cannot execute a local C++ <code>.exe</code> file directly, this project uses
+  <strong>Apache CGI</strong> inside XAMPP as a simple bridge. When JavaScript sends a request to
+  <code>/cgi-bin/hotel.cgi</code>, Apache launches our C++ program, passes the form/query parameters,
+  and sends whatever C++ prints with <code>cout</code> back to the browser as JSON.
+</p>
+
+<div class="diagram-box">
+  <svg viewBox="0 0 740 120" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#1a2836"/>
+      </marker>
+    </defs>
+    <rect x="14" y="24" width="150" height="70" rx="8" fill="#f7efe0" stroke="#b88b43" stroke-width="1.6"/>
+    <text x="89" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1a2836">Web Browser (Chrome)</text>
+    <text x="89" y="66" text-anchor="middle" font-size="7.8" fill="#475569">index.html + style.css</text>
+    <text x="89" y="79" text-anchor="middle" font-size="7.8" fill="#475569">+ script.js (fetch)</text>
+
+    <line x1="166" y1="48" x2="218" y2="48" stroke="#1a2836" stroke-width="1.5" marker-end="url(#ar)"/>
+    <line x1="218" y1="70" x2="166" y2="70" stroke="#b88b43" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="192" y="42" text-anchor="middle" font-size="6.8">GET/POST</text>
+    <text x="192" y="82" text-anchor="middle" font-size="6.8">JSON</text>
+
+    <rect x="220" y="24" width="132" height="70" rx="8" fill="#eef2f6" stroke="#1a2836" stroke-width="1.5"/>
+    <text x="286" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1a2836">XAMPP Apache</text>
+    <text x="286" y="66" text-anchor="middle" font-size="7.8" fill="#475569">Serves frontend/</text>
+    <text x="286" y="79" text-anchor="middle" font-size="7.8" fill="#475569">&amp; runs CGI script</text>
+
+    <line x1="354" y1="48" x2="404" y2="48" stroke="#1a2836" stroke-width="1.5" marker-end="url(#ar)"/>
+    <line x1="404" y1="70" x2="354" y2="70" stroke="#1f4e79" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="379" y="42" text-anchor="middle" font-size="6.8">Env / cin</text>
+    <text x="379" y="82" text-anchor="middle" font-size="6.8">cout</text>
+
+    <rect x="406" y="24" width="144" height="70" rx="8" fill="#1a2836"/>
+    <text x="478" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="#e2be79">C++ Backend</text>
+    <text x="478" y="66" text-anchor="middle" font-size="7.8" fill="#e2e8f0">hotel.cgi</text>
+    <text x="478" y="79" text-anchor="middle" font-size="7.6" fill="#cbd5e1">main.cpp + database.cpp</text>
+
+    <line x1="552" y1="48" x2="598" y2="48" stroke="#1a2836" stroke-width="1.5" marker-end="url(#ar)"/>
+    <line x1="598" y1="70" x2="552" y2="70" stroke="#1f6b4b" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="575" y="42" text-anchor="middle" font-size="6.8">SQL</text>
+    <text x="575" y="82" text-anchor="middle" font-size="6.8">Rows</text>
+
+    <rect x="600" y="24" width="126" height="70" rx="8" fill="#e6f4ec" stroke="#1f6b4b" stroke-width="1.6"/>
+    <text x="663" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f6b4b">MySQL / MariaDB</text>
+    <text x="663" y="66" text-anchor="middle" font-size="7.8" fill="#1e293b">hotel_management</text>
+    <text x="663" y="79" text-anchor="middle" font-size="7.5" fill="#475569">Port 3306 · phpMyAdmin</text>
+  </svg>
+  <div class="caption">Figure 2 — Simple request/response flow between Chrome, Apache CGI, C++, and MySQL/MariaDB.</div>
+</div>
+
+<!-- ==================== 8. PROJECT FOLDER STRUCTURE ==================== -->
+<div class="page-break"></div>
+<div class="sec-num">Section 07</div>
+<h1>Project Folder Structure</h1>
+<div class="tree">hotel-management/
+├── frontend/
+│   ├── index.html                  (296 lines)  - Website structure &amp; 5 sections
+│   ├── style.css                   (440 lines)  - Light cream, navy &amp; gold styling
+│   └── script.js                   (564 lines)  - Button handlers &amp; fetch() calls
+├── backend/
+│   ├── database.h                  (163 lines)  - Classes &amp; function declarations
+│   ├── database.cpp                (636 lines)  - MySQL queries &amp; date calculation
+│   └── main.cpp                    (323 lines)  - Apache CGI input/output handler
+├── database/
+│   ├── schema.sql                   (51 lines)  - Creates hotel_management &amp; 4 tables
+│   └── sample_data.sql              (32 lines)  - Inserts starter rooms/customers/bookings
+├── docs/
+│   ├── project_documentation.html               - Editable source for this PDF report
+│   └── PROJECT_DOCUMENTATION.pdf                - Complete university project report
+├── build.bat                        (81 lines)  - Compiles C++ files into backend/hotel.cgi
+└── README.md                        (87 lines)  - Setup and deployment instructions</div>
+
+<!-- ==================== 9. C++ IMPLEMENTATION ==================== -->
+<div class="sec-num" style="margin-top:10px;break-after:avoid">Section 08</div>
+<h1>C++ Implementation (Classes &amp; Code Examples)</h1>
+<p>
+  The C++ backend uses only concepts taught in introductory/intermediate courses: variables, <code>if-else</code>,
+  <code>for</code>/<code>while</code> loops, functions, arrays, strings, pointers (<code>MYSQL*</code>),
+  basic vectors, and simple classes.
+</p>
+
+<table>
+  <thead>
+    <tr><th style="width:22%">Class Name</th><th style="width:28%">File</th><th style="width:50%">Purpose</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>Room</code></td><td><code>backend/database.h</code></td><td>Stores <code>room_id</code>, <code>room_number</code>, <code>room_type</code>, <code>price</code>, and <code>status</code> for one room.</td></tr>
+    <tr><td><code>Customer</code></td><td><code>backend/database.h</code></td><td>Stores <code>customer_id</code>, <code>name</code>, <code>phone</code>, and <code>email</code> for one customer.</td></tr>
+    <tr><td><code>Booking</code></td><td><code>backend/database.h</code></td><td>Stores booking details plus <code>customer_name</code> and <code>room_number</code> for display.</td></tr>
+    <tr><td><code>Payment</code></td><td><code>backend/database.h</code></td><td>Stores bill/payment info, stay dates, room price, amount, and statuses.</td></tr>
+    <tr><td><code>DashboardCounts</code></td><td><code>backend/database.h</code></td><td>Groups the 5 integer counts displayed on the Dashboard.</td></tr>
+    <tr><td><code>Database</code></td><td><code>database.h / .cpp</code></td><td>Holds <code>MYSQL* conn</code> pointer and provides methods for connect, disconnect, and all CRUD operations.</td></tr>
+  </tbody>
+</table>
+
+<h3>Example 1: Connecting to MySQL/MariaDB (<code>backend/database.cpp</code>)</h3>
+<pre>bool Database::connect(string&amp; errorMessage) {
+    conn = mysql_init(nullptr);
+    if (mysql_real_connect(conn, DB_HOST.c_str(), DB_USER.c_str(),
+                           DB_PASS.c_str(), DB_NAME.c_str(), DB_PORT, nullptr, 0) == nullptr) {
+        errorMessage = string("Database connection failed: ") + mysql_error(conn);
+        mysql_close(conn);
+        conn = nullptr;
+        return false;
+    }
+    return true;
+}</pre>
+<p style="font-size:8pt"><em>Explanation:</em> <code>mysql_init()</code> prepares a connection pointer, and <code>mysql_real_connect()</code> logs in to XAMPP's MariaDB server using <code>127.0.0.1</code>, user <code>root</code>, empty password <code>""</code>, and database <code>hotel_management</code>.</p>
+
+<h3>Example 2: Checking Availability &amp; Calculating Total Bill (<code>backend/database.cpp</code>)</h3>
+<pre>int nights = calculateNights(checkIn, checkOut);
+if (nights &lt;= 0) {
+    errorMessage = "Check-out date must be after check-in date.";
+    return false;
+}
+if (roomStatus != "Available") {
+    errorMessage = "This room is already Occupied. Please pick an Available room.";
+    return false;
+}
+totalOut = price * nights;</pre>
+<p style="font-size:8pt"><em>Explanation:</em> Instead of complex date-overlap algorithms, the system checks that check-out is after check-in and that the selected room's status is <code>"Available"</code>, then multiplies room price by number of nights. It then inserts into <code>bookings</code>, inserts a <code>Pending</code> row into <code>payments</code>, and updates the room status to <code>'Occupied'</code>.</p>
+
+<h3>Example 3: Reading Apache CGI Parameters (<code>backend/main.cpp</code>)</h3>
+<pre>cout &lt;&lt; "Content-Type: application/json; charset=UTF-8\r\n";
+cout &lt;&lt; "Cache-Control: no-store\r\n\r\n";
+
+string data = readRequestData();       // Reads QUERY_STRING (GET) or cin (POST)
+string action = getParam(data, "action");</pre>
+<p style="font-size:8pt"><em>Explanation:</em> In CGI, the first line printed to <code>cout</code> tells Apache what type of content is returned (JSON). Then a simple <code>if / else if</code> chain checks <code>action</code> (such as <code>get_rooms</code>, <code>add_customer</code>, <code>add_booking</code>, or <code>checkout</code>) and calls the matching method on <code>db</code>.</p>
+
+<!-- ==================== 10. SQL QUERIES ==================== -->
+<div class="page-break"></div>
+<div class="sec-num">Section 09</div>
+<h1>SQL Queries Used in the Project</h1>
+<p>All SQL statements used by the application are straightforward and easy to demonstrate inside phpMyAdmin:</p>
+<pre>-- 1. CREATE TABLE (database/schema.sql)
+CREATE TABLE IF NOT EXISTS rooms (
+    room_id INT AUTO_INCREMENT PRIMARY KEY,
+    room_number VARCHAR(10) NOT NULL UNIQUE,
+    room_type VARCHAR(30) NOT NULL,
+    price DECIMAL(10, 2) NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'Available'
+);
+
+-- 2. INSERT (addRoom in database.cpp)
+INSERT INTO rooms (room_number, room_type, price, status)
+VALUES ('105', 'Single', 70.00, 'Available');
+
+-- 3. SELECT (getRooms &amp; getBookings in database.cpp)
+SELECT room_id, room_number, room_type, price, status FROM rooms ORDER BY room_number ASC;
+
+SELECT b.booking_id, c.name, r.room_number, b.check_in, b.check_out, b.total_amount, b.status
+FROM bookings b
+JOIN customers c ON b.customer_id = c.customer_id
+JOIN rooms r ON b.room_id = r.room_id
+ORDER BY b.booking_id DESC;
+
+-- 4. UPDATE (recordPayment &amp; completeCheckout in database.cpp)
+UPDATE payments SET payment_status = 'Paid' WHERE payment_id = 2;
+UPDATE bookings SET status = 'Completed' WHERE booking_id = 2;
+UPDATE rooms SET status = 'Available' WHERE room_id = 4;
+
+-- 5. DELETE (deleteCustomer in database.cpp)
+DELETE FROM customers WHERE customer_id = 4;</pre>
+
+<!-- ==================== 11. SYSTEM WORKFLOW ==================== -->
+<div class="sec-num" style="margin-top:12px">Section 10</div>
+<h1>System Workflow</h1>
+<ol>
+  <li><strong>Adding a Room:</strong> Receptionist fills Room Number, Type, Price, and Status in the Rooms form and clicks <em>Add Room</em> → JavaScript sends <code>POST action=add_room</code> to <code>hotel.cgi</code> → C++ validates fields and runs <code>INSERT INTO rooms</code> → table refreshes.</li>
+  <li><strong>Registering a Customer:</strong> Receptionist enters Name, Phone, and Email → JavaScript sends <code>POST action=add_customer</code> → C++ inserts a new row into <code>customers</code> → table refreshes and the customer appears in the Bookings dropdown.</li>
+  <li><strong>Making a Booking:</strong> Receptionist selects a customer, selects an <em>Available</em> room, and picks check-in/check-out dates. JavaScript previews the stay price live. Clicking <em>Confirm Booking</em> sends <code>POST action=add_booking</code> → C++ recalculates <code>nights</code> and <code>total_amount</code>, checks the room is Available, inserts into <code>bookings</code>, inserts a <code>Pending</code> row into <code>payments</code>, and sets <code>rooms.status = 'Occupied'</code>.</li>
+  <li><strong>Calculating a Bill:</strong> Bill calculation uses <code>calculateNights(checkIn, checkOut)</code> (a simple loop counting days including leap years) multiplied by <code>rooms.price</code>. The Billing tab displays rate × nights = total bill and payment status.</li>
+  <li><strong>Completing Checkout:</strong> Receptionist clicks <em>Record Payment</em> (updates <code>payments.payment_status</code> to <code>'Paid'</code>) and <em>Complete Checkout</em> (updates <code>bookings.status</code> to <code>'Completed'</code> and sets <code>rooms.status</code> back to <code>'Available'</code> so it can be booked again).</li>
+</ol>
+
+<!-- ==================== 12. INSTALLATION & DEPLOYMENT ==================== -->
+<div class="sec-num" style="margin-top:10px;page-break-before:always">Section 11</div>
+<h1>Installation, Execution &amp; Deployment Notes</h1>
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title">Local Setup on Windows (XAMPP)</div>
+    <ol style="font-size:7.8pt;margin-bottom:0">
+      <li>Install <strong>XAMPP</strong> (Apache + MariaDB + phpMyAdmin).</li>
+      <li>Install <strong>MariaDB Connector/C 64-bit</strong> (provides <code>mysql.h</code>, <code>libmariadb.lib</code>, and <code>libmariadb.dll</code>).</li>
+      <li>Start <strong>Apache</strong> and <strong>MySQL</strong> in XAMPP Control Panel.</li>
+      <li>Open <code>http://localhost/phpmyadmin</code> and import <code>database/schema.sql</code>, then <code>database/sample_data.sql</code>.</li>
+      <li>Run <code>.\build.bat</code> to compile <code>backend\hotel.cgi</code>.</li>
+      <li>Copy <code>backend\hotel.cgi</code> and <code>libmariadb.dll</code> to <code>C:\xampp\cgi-bin\</code>.</li>
+      <li>Copy <code>frontend\*</code> to <code>C:\xampp\htdocs\hotel-management\</code>.</li>
+      <li>Open <strong>http://localhost/hotel-management/</strong> in Chrome.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <div class="card-title">Honest Note on Online Deployment</div>
+    <p style="font-size:7.8pt;margin-bottom:4px">
+      Static hosting services like <strong>Vercel, Netlify, or GitHub Pages</strong> only serve HTML, CSS, and
+      JavaScript files. <strong>They will NOT compile or execute a C++ CGI backend or host MySQL.</strong>
+    </p>
+    <p style="font-size:7.8pt;margin:0">
+      To share this exact project publicly later, rent a small Linux VPS (e.g., DigitalOcean, AWS EC2, or Oracle Free Tier),
+      install Apache (<code>mod_cgi</code>) and MariaDB, recompile C++ with
+      <code>g++ -std=c++17 backend/main.cpp backend/database.cpp -lmariadb -o hotel.cgi</code>,
+      upload the frontend to <code>/var/www/html/</code>, and import the SQL files.
+    </p>
+  </div>
+</div>
+
+<!-- ==================== 13. TESTING RESULTS ==================== -->
+<div class="sec-num" style="margin-top:14px">Section 12</div>
+<h1>Testing Results (Honest Actual Status)</h1>
+<div class="callout callout-warn">
+  <strong>Important Environment Finding:</strong> During inspection of this Windows laptop, <code>C:\xampp</code>
+  contained only partial folders (<code>locale</code>, <code>phpMyAdmin\tmp</code>, and log files) — Apache
+  (<code>httpd.exe</code>), MariaDB (<code>mysqld.exe</code>), and MariaDB Connector/C (<code>mysql.h</code> /
+  <code>libmariadb.lib</code>) were <strong>not installed</strong>. The XAMPP log also showed MySQL shutting down
+  unexpectedly earlier. Therefore, <strong>live database and browser-to-CGI tests could not be run on this machine yet</strong>.
+</div>
+
+<table>
+  <thead>
+    <tr><th style="width:27%">Test / Check</th><th style="width:14%">Result</th><th style="width:59%">Actual Evidence / Reason</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>C++ syntax &amp; warning check (<code>main.cpp</code>, <code>database.cpp</code>)</td><td><span class="badge b-pass">PASS</span></td><td>Checked with MSVC 2022 <code>cl /std:c++17 /EHsc /W3 /Zs</code> using a temporary stub header (deleted after check). Zero errors, zero warnings.</td></tr>
+    <tr><td>JavaScript syntax check (<code>script.js</code>)</td><td><span class="badge b-pass">PASS</span></td><td>Checked via Node.js <code>vm.Script</code> parser: printed <code>JS SYNTAX OK</code>.</td></tr>
+    <tr><td><code>build.bat</code> missing-dependency handling</td><td><span class="badge b-pass">PASS</span></td><td>Fixed a batch parenthesis bug in <code>echo</code>; script now exits cleanly with instructions to install MariaDB Connector/C 64-bit.</td></tr>
+    <tr><td>Full C++ linking into <code>hotel.cgi</code></td><td><span class="badge b-block">NOT RUN</span></td><td>Blocked: MariaDB Connector/C (<code>mysql.h</code>, <code>libmariadb.lib</code>) is not installed on this PC.</td></tr>
+    <tr><td>MySQL import (<code>schema.sql</code>, <code>sample_data.sql</code>)</td><td><span class="badge b-block">NOT RUN</span></td><td>Blocked: XAMPP MariaDB (<code>mysqld.exe</code>) is missing from <code>C:\xampp</code>.</td></tr>
+    <tr><td>Rooms, Customers, Bookings, Billing &amp; Checkout via browser</td><td><span class="badge b-block">NOT RUN</span></td><td>Blocked: Requires working XAMPP Apache CGI + MariaDB + compiled <code>hotel.cgi</code>. Test these manually right after installing XAMPP &amp; Connector/C.</td></tr>
+  </tbody>
+</table>
+
+<!-- ==================== 14. LIMITATIONS & FUTURE ==================== -->
+<div style="page-break-inside:avoid">
+<div class="sec-num" style="margin-top:12px">Section 13</div>
+<h1>Limitations and Future Improvements</h1>
+<ul>
+  <li><strong>No login / authentication:</strong> Built as a single local reception panel for easy viva demo. Future version can add a <code>users</code> table with hashed passwords.</li>
+  <li><strong>Simple occupancy rule instead of date-overlap checking:</strong> Prevents booking any room marked <code>Occupied</code>. Future version can check date ranges to allow advance bookings on currently occupied rooms.</li>
+  <li><strong>Basic SQL string escaping:</strong> Uses <code>mysql_real_escape_string()</code> for simplicity. A production system should use prepared statements (<code>MYSQL_STMT</code>).</li>
+  <li><strong>Single-payment-per-booking flow:</strong> Each booking creates one bill marked <code>Pending</code> or <code>Paid</code>. Future version can support partial deposits, taxes, and extra room-service charges.</li>
+  <li><strong>No printable invoice PDF yet:</strong> Adding a print stylesheet or receipt button in Billing would be a straightforward extension.</li>
+</ul>
+
+<!-- ==================== 15. CONCLUSION ==================== -->
+<div class="sec-num" style="margin-top:12px">Section 14</div>
+<h1>Conclusion</h1>
+<p>
+  This rebuilt <strong>Harborview Hotel Management System</strong> replaces an overly complex prototype with a
+  clean, readable university project tailored to a 4th-semester Computer Science curriculum. Every layer is easy to
+  follow: 4 normalized SQL tables in XAMPP's phpMyAdmin, simple C++ classes talking to MariaDB through Apache CGI,
+  and a clean HTML/CSS/JavaScript dashboard. Once XAMPP and MariaDB Connector/C are installed, importing the two SQL
+  files and running <code>build.bat</code> prepares the entire system for demonstration and viva defense.
+</p>
+</div>
+
+<!-- ==================== 16. VIVA PREPARATION ==================== -->
+<div class="page-break"></div>
+<div class="sec-num">Section 15</div>
+<h1>University Viva Preparation (22 Questions &amp; Answers)</h1>
+
+<div class="qa"><span class="q">1. What is the main purpose of your project?</span><p>To manage hotel rooms, customers, bookings, bills, and checkouts through a simple web interface connected to a C++ backend and a MySQL/MariaDB database.</p></div>
+<div class="qa"><span class="q">2. Why did you use XAMPP?</span><p>XAMPP bundles Apache (to serve the website and run C++ CGI), MariaDB/MySQL (database), and phpMyAdmin (to view and manage tables visually) in one easy Windows package.</p></div>
+<div class="qa"><span class="q">3. How does an HTML webpage talk to C++?</span><p>Through <strong>Apache CGI</strong>. JavaScript calls <code>fetch('/cgi-bin/hotel.cgi')</code>, Apache runs our compiled C++ executable, passes parameters via <code>QUERY_STRING</code> or <code>cin</code>, and returns C++'s <code>cout</code> JSON output.</p></div>
+<div class="qa"><span class="q">4. What is CGI?</span><p>Common Gateway Interface — a standard way for a web server like Apache to execute a program (such as a compiled C++ file) and send its output back to the browser.</p></div>
+<div class="qa"><span class="q">5. Why did you not use a custom HTTP server in C++?</span><p>Writing a custom HTTP server requires complex socket networking and multi-threading. Using Apache CGI keeps the C++ code short, simple, and focused on OOP and SQL.</p></div>
+<div class="qa"><span class="q">6. Which classes did you create in C++?</span><p><code>Room</code>, <code>Customer</code>, <code>Booking</code>, <code>Payment</code>, <code>DashboardCounts</code>, and <code>Database</code> (declared in <code>backend/database.h</code>).</p></div>
+<div class="qa"><span class="q">7. What is the difference between a class and an object?</span><p>A class is a blueprint (like <code>class Room</code>), and an object is a real instance created from it (like <code>Room r;</code> holding Room 101's data).</p></div>
+<div class="qa"><span class="q">8. What is the role of the constructor and destructor in <code>Database</code>?</span><p>The constructor sets <code>conn = nullptr;</code> so the pointer starts safely. The destructor automatically calls <code>disconnect()</code> to close the database connection when the object is destroyed.</p></div>
+<div class="qa"><span class="q">9. Why do you use a pointer <code>MYSQL* conn</code>?</span><p>The MySQL/MariaDB C library creates the connection structure in memory and returns its address as a <code>MYSQL*</code> pointer so our functions can pass it to <code>mysql_query()</code> and <code>mysql_close()</code>.</p></div>
+<div class="qa"><span class="q">10. What tables exist in your database?</span><p>Four tables inside <code>hotel_management</code>: <code>rooms</code>, <code>customers</code>, <code>bookings</code>, and <code>payments</code>.</p></div>
+<div class="qa"><span class="q">11. What is a Primary Key? Give an example from your project.</span><p>A column that uniquely identifies every row in a table (cannot be NULL or duplicate), e.g., <code>room_id</code> in <code>rooms</code> or <code>booking_id</code> in <code>bookings</code>.</p></div>
+<div class="qa"><span class="q">12. What is a Foreign Key? Give an example from your project.</span><p>A column referencing a Primary Key in another table to keep data linked and valid, e.g., <code>customer_id</code> and <code>room_id</code> inside <code>bookings</code>.</p></div>
+<div class="qa"><span class="q">13. Why is <code>room_number</code> marked <code>UNIQUE</code>?</span><p>To prevent accidentally creating two different room records with the same room number (such as two Room 101 entries).</p></div>
+<div class="qa"><span class="q">14. What does <code>ON DELETE CASCADE</code> do on the <code>payments</code> table?</span><p>If a booking record is deleted from <code>bookings</code>, its linked payment row in <code>payments</code> is deleted automatically so no orphan payment remains.</p></div>
+<div class="qa"><span class="q">15. Why can't you delete a room that has a booking?</span><p>Because <code>bookings.room_id</code> is a Foreign Key referencing <code>rooms.room_id</code>. MySQL blocks deletion to preserve booking history integrity.</p></div>
+<div class="qa"><span class="q">16. How does your system prevent double booking?</span><p>The booking dropdown shows only <code>Available</code> rooms, and the C++ function <code>addBooking()</code> checks <code>roomStatus == "Available"</code> before inserting. After booking, the room immediately becomes <code>Occupied</code>.</p></div>
+<div class="qa"><span class="q">17. How do you calculate the total bill?</span><p><code>calculateNights(checkIn, checkOut)</code> counts the exact number of nights between the two dates (using loops and leap-year logic), then multiplies <code>price * nights</code>.</p></div>
+<div class="qa"><span class="q">18. What happens in the database when a booking is confirmed?</span><p>Three SQL queries run: <code>INSERT INTO bookings</code> (Active), <code>INSERT INTO payments</code> (Pending bill), and <code>UPDATE rooms SET status='Occupied'</code>.</p></div>
+<div class="qa"><span class="q">19. What happens during checkout?</span><p><code>completeCheckout()</code> updates <code>bookings.status</code> to <code>'Completed'</code> and updates <code>rooms.status</code> back to <code>'Available'</code> so the next guest can book it.</p></div>
+<div class="qa"><span class="q">20. Why do you call <code>mysql_real_escape_string()</code> in <code>cleanText()</code>?</span><p>To safely escape special characters like single quotes (<code>'</code>) inside names or emails so they do not break SQL queries or cause basic SQL injection errors.</p></div>
+<div class="qa"><span class="q">21. Why does your frontend use <code>escapeHtml()</code>?</span><p>To prevent special characters like <code>&lt;</code> or <code>&gt;</code> in database text from being treated as HTML/JavaScript tags when displayed in tables (basic XSS protection).</p></div>
+<div class="qa"><span class="q">22. Can you deploy this C++ project directly on Vercel?</span><p>No. Vercel only hosts static frontend files (or Node/Python serverless functions). To host this C++ CGI + MySQL project publicly, you need a server (like a Linux VPS) running Apache with <code>mod_cgi</code> and MariaDB/MySQL.</p></div>
+
+</body>
+</html>

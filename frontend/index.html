@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harborview Hotel Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="layout">
+    <!-- Dark Navy Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">H</div>
+        <div>
+          <h2>Harborview</h2>
+          <p>Hotel Management</p>
+        </div>
+      </div>
+
+      <nav class="menu">
+        <button class="menu-btn active" onclick="showSection('dashboard', this)">Dashboard</button>
+        <button class="menu-btn" onclick="showSection('rooms', this)">Rooms</button>
+        <button class="menu-btn" onclick="showSection('customers', this)">Customers</button>
+        <button class="menu-btn" onclick="showSection('bookings', this)">Bookings</button>
+        <button class="menu-btn" onclick="showSection('billing', this)">Billing</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p id="connectionText">Checking backend...</p>
+        <small>C++ CGI &bull; MySQL (XAMPP)</small>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="pageSubtitle">Simple overview of rooms, customers, and bookings</p>
+        </div>
+        <button class="btn btn-gold" onclick="refreshCurrentSection()">Refresh</button>
+      </header>
+
+      <!-- Message Box for success / error feedback -->
+      <div id="messageBox" class="message-box" hidden></div>
+
+      <!-- ================= A. DASHBOARD ================= -->
+      <section id="section-dashboard" class="section active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Total Rooms</span>
+            <strong class="stat-value" id="statTotalRooms">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Available Rooms</span>
+            <strong class="stat-value green" id="statAvailableRooms">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Occupied Rooms</span>
+            <strong class="stat-value blue" id="statOccupiedRooms">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Total Customers</span>
+            <strong class="stat-value" id="statTotalCustomers">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Total Bookings</span>
+            <strong class="stat-value gold" id="statTotalBookings">0</strong>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Quick Actions</h3>
+          <div class="quick-actions">
+            <button class="btn btn-primary" onclick="goTo('rooms')">Manage Rooms</button>
+            <button class="btn btn-primary" onclick="goTo('customers')">Manage Customers</button>
+            <button class="btn btn-gold" onclick="goTo('bookings')">New Booking</button>
+            <button class="btn btn-secondary" onclick="goTo('billing')">Billing &amp; Checkout</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>How This System Works</h3>
+          <p class="muted">
+            Every action sends a simple request from this HTML/JavaScript page to the compiled C++ CGI backend
+            (<code>/cgi-bin/hotel.cgi</code>). The C++ program executes basic SQL queries on the
+            <code>hotel_management</code> MySQL/MariaDB database in XAMPP and returns live data.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= B. ROOM MANAGEMENT ================= -->
+      <section id="section-rooms" class="section">
+        <div class="card">
+          <h3 id="roomFormTitle">Add New Room</h3>
+          <form id="roomForm" onsubmit="saveRoom(event)">
+            <input type="hidden" id="roomId" value="" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="roomNumber">Room Number</label>
+                <input type="text" id="roomNumber" placeholder="e.g. 105" required />
+              </div>
+              <div class="form-group">
+                <label for="roomType">Room Type</label>
+                <select id="roomType" required>
+                  <option value="Single">Single</option>
+                  <option value="Double">Double</option>
+                  <option value="Deluxe">Deluxe</option>
+                  <option value="Suite">Suite</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="roomPrice">Price per Night ($)</label>
+                <input type="number" id="roomPrice" min="1" step="0.01" placeholder="e.g. 80.00" required />
+              </div>
+              <div class="form-group">
+                <label for="roomStatus">Status</label>
+                <select id="roomStatus" required>
+                  <option value="Available">Available</option>
+                  <option value="Occupied">Occupied</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="roomSubmitBtn">Add Room</button>
+              <button type="button" class="btn btn-secondary" onclick="resetRoomForm()">Clear</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Room List</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Room #</th>
+                  <th>Type</th>
+                  <th>Price / Night</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="roomsTableBody">
+                <tr><td colspan="6" class="empty">Loading rooms...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= C. CUSTOMER MANAGEMENT ================= -->
+      <section id="section-customers" class="section">
+        <div class="card">
+          <h3 id="customerFormTitle">Add New Customer</h3>
+          <form id="customerForm" onsubmit="saveCustomer(event)">
+            <input type="hidden" id="customerId" value="" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="customerName">Full Name</label>
+                <input type="text" id="customerName" placeholder="e.g. Ahmed Raza" required />
+              </div>
+              <div class="form-group">
+                <label for="customerPhone">Phone Number</label>
+                <input type="text" id="customerPhone" placeholder="e.g. 0300-1234567" required />
+              </div>
+              <div class="form-group full">
+                <label for="customerEmail">Email Address</label>
+                <input type="email" id="customerEmail" placeholder="e.g. ahmed@example.com" required />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="customerSubmitBtn">Add Customer</button>
+              <button type="button" class="btn btn-secondary" onclick="resetCustomerForm()">Clear</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Customer List</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>Email</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="customersTableBody">
+                <tr><td colspan="5" class="empty">Loading customers...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= D. BOOKING MANAGEMENT ================= -->
+      <section id="section-bookings" class="section">
+        <div class="card">
+          <h3>Create New Booking</h3>
+          <form id="bookingForm" onsubmit="createBooking(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="bookingCustomer">Select Customer</label>
+                <select id="bookingCustomer" required></select>
+              </div>
+              <div class="form-group">
+                <label for="bookingRoom">Select Available Room</label>
+                <select id="bookingRoom" onchange="updateBookingPreview()" required></select>
+              </div>
+              <div class="form-group">
+                <label for="checkInDate">Check-in Date</label>
+                <input type="date" id="checkInDate" onchange="updateBookingPreview()" required />
+              </div>
+              <div class="form-group">
+                <label for="checkOutDate">Check-out Date</label>
+                <input type="date" id="checkOutDate" onchange="updateBookingPreview()" required />
+              </div>
+            </div>
+
+            <div class="preview-box" id="bookingPreview">
+              Select a room and dates to calculate total price.
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-gold">Confirm Booking</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>All Bookings</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Customer</th>
+                  <th>Room #</th>
+                  <th>Check-in</th>
+                  <th>Check-out</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="bookingsTableBody">
+                <tr><td colspan="8" class="empty">Loading bookings...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= E. BILLING AND CHECKOUT ================= -->
+      <section id="section-billing" class="section">
+        <div class="card">
+          <h3>Billing &amp; Checkout</h3>
+          <p class="muted">
+            Total bill = <strong>Room Price &times; Number of Nights</strong>. Record payment to mark a bill as Paid,
+            then complete checkout to mark the booking Completed and set the room back to Available.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Bill ID</th>
+                  <th>Booking</th>
+                  <th>Customer</th>
+                  <th>Room #</th>
+                  <th>Stay (Nights)</th>
+                  <th>Rate</th>
+                  <th>Total Bill</th>
+                  <th>Payment</th>
+                  <th>Booking</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="billsTableBody">
+                <tr><td colspan="10" class="empty">Loading bills...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
